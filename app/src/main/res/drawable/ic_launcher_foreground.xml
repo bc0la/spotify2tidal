@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Spotify green arrow pointing right -->
+    <path
+        android:fillColor="#1DB954"
+        android:pathData="M30,44 L48,54 L30,64 Z" />
+
+    <!-- Tidal cyan waves -->
+    <path
+        android:fillColor="#00FFFF"
+        android:pathData="M60,44 L68,54 L60,64 L68,54 Z" />
+    <path
+        android:fillColor="#00FFFF"
+        android:pathData="M70,44 L78,54 L70,64 L78,54 Z" />
+
+</vector>
