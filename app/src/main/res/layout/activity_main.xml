@@ -12,7 +12,7 @@
         android:id="@+id/titleText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Spotify → Tidal"
+        android:text="Spotify to Tidal"
         android:textColor="#FFFFFF"
         android:textSize="28sp"
         android:textStyle="bold"
@@ -31,10 +31,53 @@
         android:text="Share a Spotify link to this app\nor click a Spotify link to open it in Tidal"
         android:textColor="#B3B3B3"
         android:textSize="16sp"
-        app:layout_constraintBottom_toTopOf="@+id/poweredByText"
+        app:layout_constraintBottom_toTopOf="@+id/setupButton"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/titleText" />
+
+    <Button
+        android:id="@+id/setupButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:backgroundTint="#1DB954"
+        android:paddingStart="32dp"
+        android:paddingEnd="32dp"
+        android:text="Enable Spotify Links"
+        android:textColor="#000000"
+        app:layout_constraintBottom_toTopOf="@+id/setupHint"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/descriptionText" />
+
+    <TextView
+        android:id="@+id/setupHint"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:text="Tap the button above, then enable\nopen.spotify.com and spotify.link"
+        android:textColor="#888888"
+        android:textSize="13sp"
+        app:layout_constraintBottom_toTopOf="@+id/spotifyHint"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/setupButton" />
+
+    <TextView
+        android:id="@+id/spotifyHint"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:gravity="center"
+        android:text="Also disable these links in the Spotify app:\nSettings > Apps > Spotify > Open by default"
+        android:textColor="#888888"
+        android:textSize="13sp"
+        app:layout_constraintBottom_toTopOf="@+id/poweredByText"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/setupHint" />
 
     <TextView
         android:id="@+id/poweredByText"

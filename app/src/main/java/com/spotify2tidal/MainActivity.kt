@@ -2,7 +2,10 @@ package com.spotify2tidal
 
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
+import android.widget.Button
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
@@ -32,7 +35,6 @@ class MainActivity : AppCompatActivity() {
         if (spotifyUrl != null) {
             convertAndOpenTidal(spotifyUrl)
         } else {
-            showMessage("No Spotify link found")
             showMainUI()
         }
     }
@@ -53,7 +55,6 @@ class MainActivity : AppCompatActivity() {
     private fun extractSpotifyUrlFromText(text: String?): String? {
         if (text == null) return null
 
-        // Match Spotify URLs or URIs
         val patterns = listOf(
             Regex("""https?://open\.spotify\.com/[a-z]+/[a-zA-Z0-9]+[^\s]*"""),
             Regex("""https?://spotify\.link/[a-zA-Z0-9]+[^\s]*"""),
@@ -115,14 +116,12 @@ class MainActivity : AppCompatActivity() {
         val linksByPlatform = json.optJSONObject("linksByPlatform") ?: return null
         val tidal = linksByPlatform.optJSONObject("tidal") ?: return null
 
-        // Prefer native app URI for mobile, fall back to web URL
         return tidal.optString("nativeAppUriMobile").takeIf { it.isNotEmpty() }
             ?: tidal.optString("url").takeIf { it.isNotEmpty() }
     }
 
     private fun openTidal(tidalUrl: String) {
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse(tidalUrl)).apply {
-            // Try to open directly in Tidal app
             setPackage("com.aspiro.tidal")
         }
 
@@ -130,7 +129,6 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
             finish()
         } catch (e: Exception) {
-            // Tidal app not installed, try opening the web URL
             val webIntent = Intent(Intent.ACTION_VIEW, Uri.parse(tidalUrl))
             try {
                 startActivity(webIntent)
@@ -150,5 +148,20 @@ class MainActivity : AppCompatActivity() {
 
     private fun showMainUI() {
         setContentView(R.layout.activity_main)
+
+        findViewById<Button>(R.id.setupButton)?.setOnClickListener {
+            openAppLinkSettings()
+        }
+    }
+
+    private fun openAppLinkSettings() {
+        val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            // Android 12+ has a dedicated app links settings page
+            Intent(Settings.ACTION_APP_OPEN_BY_DEFAULT_SETTINGS, Uri.parse("package:$packageName"))
+        } else {
+            // Older versions use app details
+            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))
+        }
+        startActivity(intent)
     }
 }
